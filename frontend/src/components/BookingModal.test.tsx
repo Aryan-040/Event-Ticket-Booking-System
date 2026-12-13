@@ -1,10 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import BookingModal from './BookingModal';
 import {
   createMockEvent,
-  createSoldOutEvent,
 } from '@/test/mocks/factories';
 import type { Event } from '@/types';
 
@@ -32,8 +31,8 @@ const renderBookingModal = (props: {
 
 describe('BookingModal', () => {
   let mockEvent: Event;
-  let mockOnConfirm: ReturnType<typeof vi.fn>;
-  let mockOnClose: ReturnType<typeof vi.fn>;
+  let mockOnConfirm: (tickets: number) => Promise<void>;
+  let mockOnClose: () => void;
 
   beforeEach(() => {
     mockEvent = createMockEvent({

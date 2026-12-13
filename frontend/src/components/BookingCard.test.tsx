@@ -5,7 +5,6 @@ import { BrowserRouter } from 'react-router-dom';
 import BookingCard from './BookingCard';
 import {
   createMockBookingWithEvent,
-  createMockEvent,
   createPastEvent,
 } from '@/test/mocks/factories';
 import type { BookingWithEvent } from '@/types';
