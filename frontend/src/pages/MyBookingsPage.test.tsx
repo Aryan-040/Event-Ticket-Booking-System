@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { BrowserRouter, MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router-dom';
 import { AuthProvider } from '@/context/AuthContext';
 import MyBookingsPage from './MyBookingsPage';
 import { bookingApi } from '@/services/bookingApi';
@@ -375,7 +375,13 @@ describe('MyBookingsPage', () => {
         createGetMyBookingsResponse([mockBooking])
       );
       vi.mocked(bookingApi.cancel).mockResolvedValue({
-        data: cancelledBooking,
+        data: {
+          data: cancelledBooking,
+        },
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        config: {} as any,
       });
 
       renderMyBookingsPage();
@@ -536,7 +542,13 @@ describe('MyBookingsPage', () => {
       );
 
       vi.mocked(bookingApi.cancel).mockResolvedValue({
-        data: cancelledBooking,
+        data: {
+          data: cancelledBooking,
+        },
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        config: {} as any,
       });
 
       renderMyBookingsPage();

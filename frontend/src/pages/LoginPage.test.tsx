@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { BrowserRouter, MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router-dom';
 import { AuthProvider } from '@/context/AuthContext';
 import LoginPage from './LoginPage';
 
@@ -35,7 +35,7 @@ const renderLoginPage = () => {
 /**
  * Create a successful login response
  */
-const createSuccessfulLoginResponse = (userData = {}) => {
+const createSuccessfulLoginResponse = (userData: Partial<{ id: string; email: string; name: string; role: string }> = {}) => {
   const defaultUser = {
     id: 'test-user-id',
     email: 'test@example.com',
@@ -224,7 +224,7 @@ describe('LoginPage', () => {
       renderLoginPage();
 
       const emailInput = screen.getByLabelText(/email/i);
-      const passwordInput = screen.getByLabelText(/password/i);
+      screen.getByLabelText(/password/i); // Check it exists
       const submitButton = screen.getByRole('button', { name: /sign in|log in|login/i });
 
       // Submit empty form to trigger validation errors
@@ -473,7 +473,7 @@ describe('LoginPage', () => {
       // Error messages should be accessible (either via aria-live, role="alert", or associated with input)
       await waitFor(() => {
         const errorElement = screen.getByText(/email is required|please enter.*email/i);
-        const hasAccessibleError = 
+        const _hasAccessibleError = 
           errorElement.getAttribute('role') === 'alert' ||
           errorElement.closest('[aria-live]') !== null ||
           errorElement.getAttribute('aria-live') !== null;

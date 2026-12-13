@@ -28,8 +28,8 @@ const renderEventForm = (props: {
 };
 
 describe('EventForm', () => {
-  let mockOnSubmit: ReturnType<typeof vi.fn>;
-  let mockOnCancel: ReturnType<typeof vi.fn>;
+  let mockOnSubmit: (data: CreateEventDTO | UpdateEventDTO) => Promise<void>;
+  let mockOnCancel: () => void;
 
   beforeEach(() => {
     mockOnSubmit = vi.fn().mockResolvedValue(undefined);

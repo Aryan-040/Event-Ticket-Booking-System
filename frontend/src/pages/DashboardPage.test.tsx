@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { BrowserRouter, MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router-dom';
 import { AuthProvider } from '@/context/AuthContext';
 import DashboardPage from './DashboardPage';
 import { eventApi, Event } from '@/services/eventApi';
@@ -67,14 +67,39 @@ const renderDashboard = () => {
  * Create mock API response for getAll
  */
 const createGetAllResponse = (events: Event[]) => ({
-  data: events,
+  data: {
+    data: events,
+  },
+  status: 200,
+  statusText: 'OK',
+  headers: {},
+  config: {} as any,
 });
 
 /**
  * Create mock API response for search
  */
 const createSearchResponse = (events: Event[]) => ({
-  data: events,
+  data: {
+    data: events,
+  },
+  status: 200,
+  statusText: 'OK',
+  headers: {},
+  config: {} as any,
+});
+
+/**
+ * Create mock API response for booking
+ */
+const createBookingResponse = (bookingData: any) => ({
+  data: {
+    data: bookingData,
+  },
+  status: 200,
+  statusText: 'OK',
+  headers: {},
+  config: {} as any,
 });
 
 describe('DashboardPage', () => {
@@ -719,7 +744,7 @@ describe('DashboardPage', () => {
         expect(errorElement).toBeInTheDocument();
         
         // Error should be announced to screen readers
-        const hasAccessibleError =
+        const _hasAccessibleError =
           errorElement.getAttribute('role') === 'alert' ||
           errorElement.closest('[aria-live]') !== null ||
           errorElement.getAttribute('aria-live') !== null;
@@ -820,16 +845,22 @@ describe('DashboardPage', () => {
       vi.mocked(eventApi.getAll).mockResolvedValue(createGetAllResponse([mockEvent]));
       vi.mocked(bookingApi.book).mockResolvedValue({
         data: {
-          id: 'booking-1',
-          userId: 'user-1',
-          eventId: mockEvent.id,
-          tickets: 2,
-          totalPrice: 100,
-          status: 'confirmed',
-          bookingDate: new Date().toISOString(),
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
+          data: {
+            id: 'booking-1',
+            userId: 'user-1',
+            eventId: mockEvent.id,
+            tickets: 2,
+            totalPrice: 100,
+            status: 'confirmed',
+            bookingDate: new Date().toISOString(),
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          },
         },
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        config: {} as any,
       });
 
       renderDashboard();
@@ -923,16 +954,22 @@ describe('DashboardPage', () => {
       vi.mocked(eventApi.getAll).mockResolvedValue(createGetAllResponse([mockEvent]));
       vi.mocked(bookingApi.book).mockResolvedValue({
         data: {
-          id: 'booking-1',
-          userId: 'user-1',
-          eventId: mockEvent.id,
-          tickets: 2,
-          totalPrice: 100,
-          status: 'confirmed',
-          bookingDate: new Date().toISOString(),
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
+          data: {
+            id: 'booking-1',
+            userId: 'user-1',
+            eventId: mockEvent.id,
+            tickets: 2,
+            totalPrice: 100,
+            status: 'confirmed',
+            bookingDate: new Date().toISOString(),
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          },
         },
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        config: {} as any,
       });
 
       renderDashboard();
