@@ -1,36 +1,5 @@
 import { api } from './api';
-
-/**
- * Booking entity representing a ticket booking record.
- */
-export interface Booking {
-  id: string;
-  userId: string;
-  eventId: string;
-  tickets: number;
-  totalPrice: number;
-  status: 'confirmed' | 'cancelled';
-  bookingDate: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-/**
- * Booking with associated event details.
- * Used when fetching user bookings to display event information.
- */
-export interface BookingWithEvent extends Booking {
-  event: {
-    id: string;
-    eventCode: string;
-    name: string;
-    venue: string;
-    category: string;
-    dateTime: string;
-    ticketPrice: number;
-    seatsAvailable: number;
-  };
-}
+import type { Booking, BookingWithEvent } from '../types';
 
 /**
  * Request payload for booking tickets.

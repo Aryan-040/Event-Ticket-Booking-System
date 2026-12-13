@@ -58,6 +58,10 @@ const renderMyBookingsPage = () => {
  */
 const createGetMyBookingsResponse = (bookings: BookingWithEvent[]) => ({
   data: bookings,
+  status: 200,
+  statusText: 'OK',
+  headers: {},
+  config: {} as any,
 });
 
 /**
@@ -68,6 +72,10 @@ const createCancelResponse = (booking: BookingWithEvent) => ({
     ...booking,
     status: 'cancelled' as const,
   },
+  status: 200,
+  statusText: 'OK',
+  headers: {},
+  config: {} as any,
 });
 
 describe('MyBookingsPage', () => {
