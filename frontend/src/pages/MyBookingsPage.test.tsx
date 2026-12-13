@@ -57,7 +57,9 @@ const renderMyBookingsPage = () => {
  * Create mock API response for getMyBookings
  */
 const createGetMyBookingsResponse = (bookings: BookingWithEvent[]) => ({
-  data: bookings,
+  data: {
+    data: bookings,
+  },
   status: 200,
   statusText: 'OK',
   headers: {},
@@ -69,8 +71,17 @@ const createGetMyBookingsResponse = (bookings: BookingWithEvent[]) => ({
  */
 const createCancelResponse = (booking: BookingWithEvent) => ({
   data: {
-    ...booking,
-    status: 'cancelled' as const,
+    data: {
+      id: booking.id,
+      userId: booking.userId,
+      eventId: booking.eventId,
+      tickets: booking.tickets,
+      totalPrice: booking.totalPrice,
+      status: 'cancelled' as const,
+      bookingDate: booking.bookingDate,
+      createdAt: booking.createdAt,
+      updatedAt: booking.updatedAt,
+    },
   },
   status: 200,
   statusText: 'OK',
