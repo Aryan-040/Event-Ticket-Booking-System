@@ -41,11 +41,11 @@ const renderConfirmDialog = (props: Partial<ConfirmDialogProps> = {}) => {
 };
 
 describe('ConfirmDialog', () => {
-  let mockOnConfirm: ReturnType<typeof vi.fn>;
+  let mockOnConfirm: ReturnType<typeof vi.fn<[], Promise<void>>>;
   let mockOnCancel: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
-    mockOnConfirm = vi.fn().mockResolvedValue(undefined);
+    mockOnConfirm = vi.fn<[], Promise<void>>().mockResolvedValue(undefined);
     mockOnCancel = vi.fn();
   });
 
@@ -271,7 +271,7 @@ describe('ConfirmDialog', () => {
 
       // Create a slow promise to simulate loading
       let resolveConfirm: () => void;
-      const slowConfirm = vi.fn().mockImplementation(
+      const slowConfirm = vi.fn<[], Promise<void>>().mockImplementation(
         () =>
           new Promise<void>((resolve) => {
             resolveConfirm = resolve;
@@ -285,7 +285,7 @@ describe('ConfirmDialog', () => {
         onCancel: mockOnCancel,
       });
 
-      const confirmButton = screen.getByRole('button', { name: /confirm/i });
+      const confirmButton = screen.getByRole('button', { name: /confirm/i }) as HTMLButtonElement;
 
       // Click confirm
       await user.click(confirmButton);
@@ -320,7 +320,7 @@ describe('ConfirmDialog', () => {
 
       // Create a slow promise to simulate loading
       let resolveConfirm: () => void;
-      const slowConfirm = vi.fn().mockImplementation(
+      const slowConfirm = vi.fn<[], Promise<void>>().mockImplementation(
         () =>
           new Promise<void>((resolve) => {
             resolveConfirm = resolve;
@@ -364,7 +364,7 @@ describe('ConfirmDialog', () => {
       const user = userEvent.setup();
 
       const failingConfirm = vi
-        .fn()
+        .fn<[], Promise<void>>()
         .mockRejectedValue(new Error('Confirmation failed'));
 
       renderConfirmDialog({
@@ -391,7 +391,7 @@ describe('ConfirmDialog', () => {
 
       // Create a slow promise
       let resolveConfirm: () => void;
-      const slowConfirm = vi.fn().mockImplementation(
+      const slowConfirm = vi.fn<[], Promise<void>>().mockImplementation(
         () =>
           new Promise<void>((resolve) => {
             resolveConfirm = resolve;
@@ -593,7 +593,7 @@ describe('ConfirmDialog', () => {
 
     it('should handle synchronous onConfirm', async () => {
       const user = userEvent.setup();
-      const syncConfirm = vi.fn();
+      const syncConfirm = vi.fn<[], void>();
 
       renderConfirmDialog({
         isOpen: true,
@@ -668,7 +668,7 @@ describe('ConfirmDialog', () => {
      */
     it('should work correctly in booking cancellation scenario', async () => {
       const user = userEvent.setup();
-      const handleCancelBooking = vi.fn().mockResolvedValue(undefined);
+      const handleCancelBooking = vi.fn<[], Promise<void>>().mockResolvedValue(undefined);
 
       renderConfirmDialog({
         isOpen: true,
@@ -706,7 +706,7 @@ describe('ConfirmDialog', () => {
 
     it('should allow user to keep booking by clicking cancel', async () => {
       const user = userEvent.setup();
-      const handleCancelBooking = vi.fn();
+      const handleCancelBooking = vi.fn<[], Promise<void>>();
 
       renderConfirmDialog({
         isOpen: true,

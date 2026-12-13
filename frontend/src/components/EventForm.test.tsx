@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import EventForm from './EventForm';
 import { createMockEvent } from '@/test/mocks/factories';
 import type { Event, CreateEventDTO, UpdateEventDTO } from '@/types';
+import type { Mock } from 'vitest';
 
 /**
  * EventForm Component Test Suite
@@ -385,10 +386,10 @@ describe('EventForm', () => {
       // Should not call onSubmit with zero price (unless free events are allowed)
       await waitFor(() => {
         // Check if validation prevented submission or if free events are allowed
-        const hasBeenCalled = mockOnSubmit.mock.calls.length > 0;
+        const hasBeenCalled = (mockOnSubmit as Mock).mock.calls.length > 0;
         if (hasBeenCalled) {
           // If free events are allowed, verify the price is 0
-          expect(mockOnSubmit.mock.calls[0][0].ticketPrice).toBe(0);
+          expect((mockOnSubmit as Mock).mock.calls[0][0].ticketPrice).toBe(0);
         }
       });
     });
@@ -607,7 +608,7 @@ describe('EventForm', () => {
         })
       );
 
-      const { rerender } = renderEventForm({
+      renderEventForm({
         onSubmit: slowSubmit,
       });
 
@@ -677,9 +678,6 @@ describe('EventForm', () => {
 
       // Should show error message
       await waitFor(() => {
-        const errorElement = screen.queryByText(/event code already exists/i) ||
-                            screen.queryByText(/error/i) ||
-                            screen.queryByRole('alert');
         // Error handling should work without crashing
         expect(failingSubmit).toHaveBeenCalled();
       });

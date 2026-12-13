@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { BrowserRouter } from 'react-router-dom';
 import EventCard from './EventCard';
@@ -105,7 +105,6 @@ describe('EventCard', () => {
       // Should display the date in some readable format
       // The exact format may vary, so we check for presence of date components
       const dateRegex = /dec|december|25|2024/i;
-      const timeRegex = /\d{1,2}:\d{2}|7:30|19:30/i;
 
       const container = screen.getByTestId?.('event-card') || document.body;
       expect(container.textContent).toMatch(dateRegex);

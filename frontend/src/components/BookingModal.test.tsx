@@ -6,6 +6,7 @@ import {
   createMockEvent,
 } from '@/test/mocks/factories';
 import type { Event } from '@/types';
+import type { Mock } from 'vitest';
 
 /**
  * BookingModal Component Test Suite
@@ -266,7 +267,6 @@ describe('BookingModal', () => {
      */
     it('should enforce maximum based on seats available', async () => {
       const limitedEvent = createMockEvent({ seatsAvailable: 5 });
-      const user = userEvent.setup();
 
       renderBookingModal({
         event: limitedEvent,
@@ -482,7 +482,7 @@ describe('BookingModal', () => {
         onClose: mockOnClose,
       });
 
-      const confirmButton = screen.getByRole('button', { name: /confirm|book|purchase|submit/i });
+      const confirmButton = screen.getByRole('button', { name: /confirm|book|purchase|submit/i }) as HTMLButtonElement;
       
       // Click confirm
       await user.click(confirmButton);
@@ -544,7 +544,7 @@ describe('BookingModal', () => {
       // Either should not call onConfirm, or should show validation error
       // Implementation may vary - check that it handles gracefully
       // If validation prevents submission:
-      if (mockOnConfirm.mock.calls.length === 0) {
+      if ((mockOnConfirm as Mock).mock.calls.length === 0) {
         expect(mockOnConfirm).not.toHaveBeenCalled();
       } else {
         // If it submits with default value, that's also acceptable

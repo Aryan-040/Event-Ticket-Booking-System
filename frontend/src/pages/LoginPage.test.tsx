@@ -473,10 +473,6 @@ describe('LoginPage', () => {
       // Error messages should be accessible (either via aria-live, role="alert", or associated with input)
       await waitFor(() => {
         const errorElement = screen.getByText(/email is required|please enter.*email/i);
-        const _hasAccessibleError = 
-          errorElement.getAttribute('role') === 'alert' ||
-          errorElement.closest('[aria-live]') !== null ||
-          errorElement.getAttribute('aria-live') !== null;
         // The error should exist in the DOM - implementation can choose accessibility method
         expect(errorElement).toBeInTheDocument();
       });
